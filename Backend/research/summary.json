@@ -1,0 +1,16 @@
+{
+  "profile": "full",
+  "outer_folds_completed": 125,
+  "main_control_mean_f1_pct": 79.87680252468185,
+  "main_primary_mean_f1_pct": 80.20475481242043,
+  "main_primary_repeat_sd_pp": 0.6932769515367676,
+  "main_mean_paired_delta_pp": 0.32795228773858376,
+  "main_repeat_positive": 4,
+  "main_repeat_tied": 0,
+  "main_repeat_negative": 1,
+  "main_guarded_active_folds": 50,
+  "main_total_outer_folds": 100,
+  "historical_test_matched_xgb_f1_pct": 86.40980687438817,
+  "historical_test_guarded_hybrid_f1_pct": 86.70879614219047,
+  "historical_test_delta_pp": 0.2989892678022983
+}

@@ -1,0 +1,616 @@
+{
+  "D1": {
+    "id": "heart-d1",
+    "dataset": "D1",
+    "name": "Heart disease assessment",
+    "category": "cardio",
+    "datasets": [
+      "D1"
+    ],
+    "representative": "D1",
+    "description": "Recorded binary class from the prepared heart dataset",
+    "availability": "Notebook model",
+    "task": "binary",
+    "fields": [
+      {
+        "key": "age",
+        "label": "Age",
+        "kind": "number",
+        "sample": 58,
+        "unit": "years",
+        "group": "Patient information",
+        "min": 1,
+        "max": 120
+      },
+      {
+        "key": "sex",
+        "label": "Recorded sex (0 = female, 1 = male)",
+        "kind": "select",
+        "options": [
+          "0",
+          "1"
+        ],
+        "sample": "0",
+        "group": "Patient information"
+      },
+      {
+        "key": "cp",
+        "label": "Chest pain type (source code)",
+        "kind": "select",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "sample": "2",
+        "group": "Coded measurements"
+      },
+      {
+        "key": "trestbps",
+        "label": "Resting blood pressure",
+        "kind": "number",
+        "sample": 148,
+        "unit": "mmHg",
+        "group": "Clinical measurements",
+        "min": 1,
+        "max": 400
+      },
+      {
+        "key": "chol",
+        "label": "Cholesterol",
+        "kind": "number",
+        "sample": 265,
+        "unit": "mg/dL",
+        "group": "Clinical measurements",
+        "min": 1,
+        "max": 1500
+      },
+      {
+        "key": "fbs",
+        "label": "Fasting blood sugar indicator (0 = no, 1 = yes)",
+        "kind": "select",
+        "options": [
+          "0",
+          "1"
+        ],
+        "sample": "0",
+        "group": "Medical history"
+      },
+      {
+        "key": "restecg",
+        "label": "Resting ECG (source code)",
+        "kind": "select",
+        "options": [
+          "0",
+          "1",
+          "2"
+        ],
+        "sample": "0",
+        "group": "Coded measurements"
+      },
+      {
+        "key": "thalach",
+        "label": "Maximum heart rate",
+        "kind": "number",
+        "sample": 132,
+        "unit": "bpm",
+        "group": "Clinical measurements",
+        "min": 1,
+        "max": 400
+      },
+      {
+        "key": "exang",
+        "label": "Exercise-induced angina (0 = no, 1 = yes)",
+        "kind": "select",
+        "options": [
+          "0",
+          "1"
+        ],
+        "sample": "1",
+        "group": "Medical history"
+      },
+      {
+        "key": "oldpeak",
+        "label": "ST depression",
+        "kind": "number",
+        "sample": 2.1,
+        "unit": "source scale",
+        "group": "Clinical measurements",
+        "min": -10,
+        "max": 20
+      },
+      {
+        "key": "slope",
+        "label": "ST slope (source code)",
+        "kind": "select",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "sample": "1",
+        "group": "Coded measurements"
+      }
+    ],
+    "classes": [
+      "Negative",
+      "Positive"
+    ],
+    "model": "Guarded XGBoost\u2013ANN \u00b7 NB12-20261218-165001",
+    "note": "Actual NB12 model inference on prepared source codes. This is an academic demonstration, not a diagnosis or clinically validated risk estimate."
+  },
+  "D2": {
+    "id": "heart-d2",
+    "dataset": "D2",
+    "name": "Heart disease assessment",
+    "category": "cardio",
+    "datasets": [
+      "D2"
+    ],
+    "representative": "D2",
+    "description": "Recorded binary class from the prepared heart dataset",
+    "availability": "Notebook model",
+    "task": "binary",
+    "fields": [
+      {
+        "key": "age",
+        "label": "Age",
+        "kind": "number",
+        "sample": 58,
+        "unit": "years",
+        "group": "Patient information",
+        "min": 1,
+        "max": 120
+      },
+      {
+        "key": "sex",
+        "label": "Recorded sex (0 = female, 1 = male)",
+        "kind": "select",
+        "options": [
+          "0",
+          "1"
+        ],
+        "sample": "0",
+        "group": "Patient information"
+      },
+      {
+        "key": "cp",
+        "label": "Chest pain type (source code)",
+        "kind": "select",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "sample": "2",
+        "group": "Coded measurements"
+      },
+      {
+        "key": "trestbps",
+        "label": "Resting blood pressure",
+        "kind": "number",
+        "sample": 148,
+        "unit": "mmHg",
+        "group": "Clinical measurements",
+        "min": 1,
+        "max": 400
+      },
+      {
+        "key": "chol",
+        "label": "Cholesterol",
+        "kind": "number",
+        "sample": 265,
+        "unit": "mg/dL",
+        "group": "Clinical measurements",
+        "min": 1,
+        "max": 1500
+      },
+      {
+        "key": "fbs",
+        "label": "Fasting blood sugar indicator (0 = no, 1 = yes)",
+        "kind": "select",
+        "options": [
+          "0",
+          "1"
+        ],
+        "sample": "0",
+        "group": "Medical history"
+      },
+      {
+        "key": "restecg",
+        "label": "Resting ECG (source code)",
+        "kind": "select",
+        "options": [
+          "0",
+          "1",
+          "2"
+        ],
+        "sample": "0",
+        "group": "Coded measurements"
+      },
+      {
+        "key": "thalach",
+        "label": "Maximum heart rate",
+        "kind": "number",
+        "sample": 132,
+        "unit": "bpm",
+        "group": "Clinical measurements",
+        "min": 1,
+        "max": 400
+      },
+      {
+        "key": "exang",
+        "label": "Exercise-induced angina (0 = no, 1 = yes)",
+        "kind": "select",
+        "options": [
+          "0",
+          "1"
+        ],
+        "sample": "1",
+        "group": "Medical history"
+      },
+      {
+        "key": "oldpeak",
+        "label": "ST depression",
+        "kind": "number",
+        "sample": 2.1,
+        "unit": "source scale",
+        "group": "Clinical measurements",
+        "min": -10,
+        "max": 20
+      },
+      {
+        "key": "slope",
+        "label": "ST slope (source code)",
+        "kind": "select",
+        "options": [
+          "0",
+          "1",
+          "2"
+        ],
+        "sample": "1",
+        "group": "Coded measurements"
+      },
+      {
+        "key": "ca",
+        "label": "Major vessels (source code)",
+        "kind": "select",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "sample": "1",
+        "group": "Coded measurements"
+      },
+      {
+        "key": "thal",
+        "label": "Thallium test (source code)",
+        "kind": "select",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "sample": "2",
+        "group": "Coded measurements"
+      }
+    ],
+    "classes": [
+      "Negative",
+      "Positive"
+    ],
+    "model": "Guarded XGBoost\u2013ANN \u00b7 NB12-20261218-165001",
+    "note": "Actual NB12 model inference on prepared source codes. This is an academic demonstration, not a diagnosis or clinically validated risk estimate."
+  },
+  "D3": {
+    "id": "heart",
+    "dataset": "D3",
+    "name": "Heart disease assessment",
+    "category": "cardio",
+    "datasets": [
+      "D3"
+    ],
+    "representative": "D3",
+    "description": "Recorded binary class from the prepared heart dataset",
+    "availability": "Notebook model",
+    "task": "binary",
+    "fields": [
+      {
+        "key": "age",
+        "label": "Age",
+        "kind": "number",
+        "sample": 58,
+        "unit": "years",
+        "group": "Patient information",
+        "min": 1,
+        "max": 120
+      },
+      {
+        "key": "sex",
+        "label": "Recorded sex (0 = female, 1 = male)",
+        "kind": "select",
+        "options": [
+          "0",
+          "1"
+        ],
+        "sample": "0",
+        "group": "Patient information"
+      },
+      {
+        "key": "cp",
+        "label": "Chest pain type (source code)",
+        "kind": "select",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "sample": "2",
+        "group": "Coded measurements"
+      },
+      {
+        "key": "trestbps",
+        "label": "Resting blood pressure",
+        "kind": "number",
+        "sample": 148,
+        "unit": "mmHg",
+        "group": "Clinical measurements",
+        "min": 1,
+        "max": 400
+      },
+      {
+        "key": "chol",
+        "label": "Cholesterol",
+        "kind": "number",
+        "sample": 265,
+        "unit": "mg/dL",
+        "group": "Clinical measurements",
+        "min": 1,
+        "max": 1500
+      },
+      {
+        "key": "fbs",
+        "label": "Fasting blood sugar indicator (0 = no, 1 = yes)",
+        "kind": "select",
+        "options": [
+          "0",
+          "1"
+        ],
+        "sample": "0",
+        "group": "Medical history"
+      },
+      {
+        "key": "restecg",
+        "label": "Resting ECG (source code)",
+        "kind": "select",
+        "options": [
+          "0",
+          "1",
+          "2"
+        ],
+        "sample": "0",
+        "group": "Coded measurements"
+      },
+      {
+        "key": "thalach",
+        "label": "Maximum heart rate",
+        "kind": "number",
+        "sample": 132,
+        "unit": "bpm",
+        "group": "Clinical measurements",
+        "min": 1,
+        "max": 400
+      },
+      {
+        "key": "exang",
+        "label": "Exercise-induced angina (0 = no, 1 = yes)",
+        "kind": "select",
+        "options": [
+          "0",
+          "1"
+        ],
+        "sample": "1",
+        "group": "Medical history"
+      },
+      {
+        "key": "oldpeak",
+        "label": "ST depression",
+        "kind": "number",
+        "sample": 2.1,
+        "unit": "source scale",
+        "group": "Clinical measurements",
+        "min": -10,
+        "max": 20
+      },
+      {
+        "key": "slope",
+        "label": "ST slope (source code)",
+        "kind": "select",
+        "options": [
+          "0",
+          "1",
+          "2"
+        ],
+        "sample": "1",
+        "group": "Coded measurements"
+      },
+      {
+        "key": "ca",
+        "label": "Major vessels (source code)",
+        "kind": "select",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "sample": "1",
+        "group": "Coded measurements"
+      },
+      {
+        "key": "thal",
+        "label": "Thallium test (source code)",
+        "kind": "select",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "sample": "2",
+        "group": "Coded measurements"
+      }
+    ],
+    "classes": [
+      "Negative",
+      "Positive"
+    ],
+    "model": "Guarded XGBoost\u2013ANN \u00b7 NB12-20261218-165001",
+    "note": "Actual NB12 model inference on prepared source codes. This is an academic demonstration, not a diagnosis or clinically validated risk estimate."
+  },
+  "D4": {
+    "id": "failure",
+    "dataset": "D4",
+    "name": "Heart failure outcome research",
+    "category": "cardio",
+    "datasets": [
+      "D4"
+    ],
+    "representative": "D4",
+    "description": "Recorded cohort outcome, baseline only",
+    "availability": "Research only",
+    "task": "binary",
+    "fields": [
+      {
+        "key": "age",
+        "label": "Age",
+        "kind": "number",
+        "sample": 65,
+        "unit": "years",
+        "group": "Patient information",
+        "min": 1,
+        "max": 120
+      },
+      {
+        "key": "creatinine_phosphokinase",
+        "label": "Creatinine phosphokinase",
+        "kind": "number",
+        "sample": 582,
+        "unit": "U/L",
+        "group": "Clinical measurements",
+        "min": 1,
+        "max": 20000
+      },
+      {
+        "key": "ejection_fraction",
+        "label": "Ejection fraction",
+        "kind": "number",
+        "sample": 38,
+        "unit": "%",
+        "group": "Clinical measurements",
+        "min": 1,
+        "max": 100
+      },
+      {
+        "key": "platelets",
+        "label": "Platelets",
+        "kind": "number",
+        "sample": 250000,
+        "unit": "per \u00b5L",
+        "group": "Clinical measurements",
+        "min": 1,
+        "max": 2000000
+      },
+      {
+        "key": "serum_creatinine",
+        "label": "Serum creatinine",
+        "kind": "number",
+        "sample": 1.2,
+        "unit": "mg/dL",
+        "group": "Clinical measurements",
+        "min": 0.01,
+        "max": 30
+      },
+      {
+        "key": "serum_sodium",
+        "label": "Serum sodium",
+        "kind": "number",
+        "sample": 137,
+        "unit": "mEq/L",
+        "group": "Clinical measurements",
+        "min": 1,
+        "max": 250
+      },
+      {
+        "key": "anaemia",
+        "label": "Anaemia (0 = no, 1 = yes)",
+        "kind": "select",
+        "options": [
+          "0",
+          "1"
+        ],
+        "sample": "0",
+        "group": "Medical history"
+      },
+      {
+        "key": "diabetes",
+        "label": "Diabetes (0 = no, 1 = yes)",
+        "kind": "select",
+        "options": [
+          "0",
+          "1"
+        ],
+        "sample": "0",
+        "group": "Medical history"
+      },
+      {
+        "key": "high_blood_pressure",
+        "label": "High blood pressure (0 = no, 1 = yes)",
+        "kind": "select",
+        "options": [
+          "0",
+          "1"
+        ],
+        "sample": "1",
+        "group": "Medical history"
+      },
+      {
+        "key": "sex",
+        "label": "Recorded sex (0 = female, 1 = male)",
+        "kind": "select",
+        "options": [
+          "0",
+          "1"
+        ],
+        "sample": "0",
+        "group": "Patient information"
+      },
+      {
+        "key": "smoking",
+        "label": "Smoking (0 = no, 1 = yes)",
+        "kind": "select",
+        "options": [
+          "0",
+          "1"
+        ],
+        "sample": "0",
+        "group": "Medical history"
+      }
+    ],
+    "classes": [
+      "Negative",
+      "Positive"
+    ],
+    "model": "Guarded XGBoost\u2013ANN \u00b7 NB12-20261218-165001",
+    "note": "D4 uses the saved baseline model WITHOUT follow-up time. Research only, not an individual mortality forecast."
+  }
+}

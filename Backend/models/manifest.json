@@ -1,0 +1,30 @@
+{
+  "D1": {
+    "file": "D1_portable_bundle.joblib",
+    "sha256": "10916a4a901d00a349a31411b99253363957bcba69319169d958480fc116bc04",
+    "xgb_file": "D1_xgboost.json",
+    "xgb_sha256": "f2568a38e716f3422eb7dc648d460c7c297ffd64f7aa358f8e4d9455f51da6c4",
+    "source_sha256": "26b23c6d17c4ea44a80b5ddae795d4cdd25be1ad878a18c781bc980b092200b7"
+  },
+  "D2": {
+    "file": "D2_portable_bundle.joblib",
+    "sha256": "b86d0d7f9289fc05fe6d437f6f5c0e6913b73a64a1ce0bc8c02f457229fef36c",
+    "xgb_file": "D2_xgboost.json",
+    "xgb_sha256": "f1ab02005d6c7ec6857254022b1caf9b26c79f63356ac1e786b1d27feceda48c",
+    "source_sha256": "2a08a1fe7938395eea891c002444ef3ca94e33aab53a71ba7c5f065473a5d4c3"
+  },
+  "D3": {
+    "file": "D3_portable_bundle.joblib",
+    "sha256": "cb61295bdfc9a99d95e7953ac3e34bbe10ee6a7fbc0cda992e3cebd4e0a12b30",
+    "xgb_file": "D3_xgboost.json",
+    "xgb_sha256": "e03f7b291118736780b8b17b6b5ad9e6cca7d3393dc0b3a4dc3185d93c1cf69e",
+    "source_sha256": "d0e0e8f15403e64b59ae3382e303c25b19fe9438e030906cf1e2a5fcd2142f45"
+  },
+  "D4_baseline": {
+    "file": "D4_baseline_portable_bundle.joblib",
+    "sha256": "0ef401e5a0c644e175aeb1e77219e1f761fe1aad53d8854fd1d4890289fe39e1",
+    "xgb_file": "D4_baseline_xgboost.json",
+    "xgb_sha256": "baa4e0aadd676a3f575f9b31c3d719c47f9e33c2e7aa6622036e0dd168c033d4",
+    "source_sha256": "344cabc03e644ac96f4b58694f8cc9bcb43d3d6ffaa0d8680ae2341b0e8fc213"
+  }
+}

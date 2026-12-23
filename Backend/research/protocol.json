@@ -1,0 +1,135 @@
+{
+  "profile": "full",
+  "outer_seeds": [
+    42,
+    73,
+    101,
+    137,
+    193
+  ],
+  "outer_folds": 5,
+  "inner_folds": 3,
+  "ann_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "ann_recipes": [
+    {
+      "name": "8_relu_lbfgs",
+      "hidden_layer_sizes": [
+        8
+      ],
+      "activation": "relu",
+      "alpha": 0.1,
+      "solver": "lbfgs"
+    },
+    {
+      "name": "8_tanh_lbfgs",
+      "hidden_layer_sizes": [
+        8
+      ],
+      "activation": "tanh",
+      "alpha": 0.1,
+      "solver": "lbfgs"
+    },
+    {
+      "name": "16_relu_lbfgs",
+      "hidden_layer_sizes": [
+        16
+      ],
+      "activation": "relu",
+      "alpha": 1.0,
+      "solver": "lbfgs"
+    },
+    {
+      "name": "16_tanh_lbfgs",
+      "hidden_layer_sizes": [
+        16
+      ],
+      "activation": "tanh",
+      "alpha": 1.0,
+      "solver": "lbfgs"
+    },
+    {
+      "name": "16_relu_adam",
+      "hidden_layer_sizes": [
+        16
+      ],
+      "activation": "relu",
+      "alpha": 0.1,
+      "solver": "adam"
+    },
+    {
+      "name": "8_4_tanh_lbfgs",
+      "hidden_layer_sizes": [
+        8,
+        4
+      ],
+      "activation": "tanh",
+      "alpha": 0.1,
+      "solver": "lbfgs"
+    },
+    {
+      "name": "16_8_relu_adam",
+      "hidden_layer_sizes": [
+        16,
+        8
+      ],
+      "activation": "relu",
+      "alpha": 0.1,
+      "solver": "adam"
+    },
+    {
+      "name": "32_relu_adam",
+      "hidden_layer_sizes": [
+        32
+      ],
+      "activation": "relu",
+      "alpha": 1.0,
+      "solver": "adam"
+    }
+  ],
+  "xgb_recipes": [
+    {
+      "n_estimators": 30,
+      "max_depth": 2
+    },
+    {
+      "n_estimators": 30,
+      "max_depth": 4
+    },
+    {
+      "n_estimators": 60,
+      "max_depth": 2
+    },
+    {
+      "n_estimators": 60,
+      "max_depth": 4
+    }
+  ],
+  "weights": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5
+  ],
+  "min_gain": 0.005,
+  "min_fold_wins": 2,
+  "threshold": 0.5,
+  "primary": "Hybrid (guarded OOF)",
+  "development": "original train + validation",
+  "software": {
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "xgboost": "3.4.1",
+    "scipy": "1.16.3",
+    "joblib": "1.6.0"
+  },
+  "python": "3.12.16"
+}
