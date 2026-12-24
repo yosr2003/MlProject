@@ -31,8 +31,8 @@ def patient_json(p,u,role):
     return dict(id=p.id,firstName=p.first_name,lastName=p.last_name,dob=p.dob.isoformat(),sex=p.sex,email=u.email,phone=p.phone,doctorId=p.doctor_id,registered=u.registered.date().isoformat(),active=u.active,**detail)
 def prediction_json(p,role):
     data=dict(id=p.id,patientId=p.patient_id,doctorId=p.doctor_id,schemaId=p.schema_id,date=p.created_at.date().isoformat(),dataset=p.dataset,
-      model="Guarded XGBoost–ANN · "+p.model_version,score=p.score,threshold=p.threshold,predictedClass=p.predicted_class,
-      status=p.status,values=p.inputs,notes=p.notes,conclusion=p.conclusion,recommendations=p.recommendations,**{k:v for k,v in p.output.items() if k in ["classScores","contributions","xgboostScore","annScore","annWeight","researchOnly","actualInference","artifact","modelVersion"]})
+      model="Guarded "+p.output.get("baseModel","XGBoost")+"–ANN · "+p.model_version,score=p.score,threshold=p.threshold,predictedClass=p.predicted_class,
+      status=p.status,values=p.inputs,notes=p.notes,conclusion=p.conclusion,recommendations=p.recommendations,**{k:v for k,v in p.output.items() if k in ["classScores","contributions","xgboostScore","annScore","annWeight","baseModel","researchOnly","actualInference","artifact","modelVersion"]})
     if role=="patient":data["notes"]=""
     if role=="admin":
         data.update(values={},notes="",conclusion="",recommendations="",contributions=[],classScores=[])
@@ -217,7 +217,7 @@ def predict(body:PredictInput,u:User=Depends(require("doctor")),db:Session=Depen
     # Infer on measurements only, without identifiers.
     values,output=infer(body.dataset,body.values)
     row=Prediction(id=uid("AS"),patient_id=p.id,doctor_id=u.ref_id,dataset=body.dataset,schema_id=SCHEMAS[body.dataset]["id"],
-                   model_version=VERSION,inputs=values,output=output,predicted_class=output["predictedClass"],score=output["score"],threshold=output["threshold"])
+                   model_version=output.get("modelVersion",VERSION),inputs=values,output=output,predicted_class=output["predictedClass"],score=output["score"],threshold=output["threshold"])
     db.add(row);commit(db);return prediction_json(row,u.role)
 @app.get("/api/predictions/{pid}")
 def prediction(pid:str,u:User=Depends(current_user),db:Session=Depends(get_db)):

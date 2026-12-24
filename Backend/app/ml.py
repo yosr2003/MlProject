@@ -116,3 +116,12 @@ def infer(dataset,values):
         "xgboostScore":float(px[0]*100),"annScore":float(pa[0]*100),"annWeight":w,
         "classScores":[{"label":"Negative","value":(1-score)*100},{"label":"Positive","value":score*100}],
         "researchOnly":dataset=="D4","actualInference":True,"contributions":[]}
+
+# --- NB02 datasets (D6, D9, D12, D14): ensemble model selected in NB09 + guarded ANN (NB10) ---
+from . import ml_nb02
+_heart_bundle_for, _heart_infer = bundle_for, infer
+SCHEMAS.update(ml_nb02.SCHEMAS)
+def bundle_for(dataset):
+    return ml_nb02.bundle_for(dataset) if dataset in ml_nb02.SCHEMAS else _heart_bundle_for(dataset)
+def infer(dataset, values):
+    return ml_nb02.infer(dataset, values) if dataset in ml_nb02.SCHEMAS else _heart_infer(dataset, values)

@@ -26,10 +26,10 @@ export interface Appointment {
 
   status: AppointmentStatus;
 }
-export interface AssessmentField {key:string;label:string;kind:FieldKind;group:string;unit?:string;options?:string[];sample:string|number;min?:number;max?:number;}
+export interface AssessmentField {key:string;label:string;kind:FieldKind;group:string;unit?:string;options?:string[];sample:string|number;min?:number;max?:number;optional?:boolean;}
 export interface AssessmentSchema {dataset?:string;id:string;name:string;category:string;datasets:string[];representative:string;description:string;availability:Availability;task:'binary'|'multiclass'|'descriptive';fields:AssessmentField[];classes:string[];model:string;note:string;}
 export interface Contribution {label:string;value:string|number;amount:number;}
-export interface Assessment {dataset?:string;actualInference?:boolean;artifact?:string;modelVersion?:string;xgboostScore?:number;annScore?:number;annWeight?:number;researchOnly?:boolean;id:string;patientId:string;doctorId:string;schemaId:string;date:string;values:Record<string,string|number>;score:number;threshold:number;predictedClass:string;classScores:{label:string;value:number}[];contributions:Contribution[];model:string;status:ReviewStatus;notes:string;conclusion:string;recommendations:string;}
+export interface Assessment {dataset?:string;actualInference?:boolean;artifact?:string;modelVersion?:string;xgboostScore?:number;annScore?:number;annWeight?:number;baseModel?:string;researchOnly?:boolean;id:string;patientId:string;doctorId:string;schemaId:string;date:string;values:Record<string,string|number>;score:number;threshold:number;predictedClass:string;classScores:{label:string;value:number}[];contributions:Contribution[];model:string;status:ReviewStatus;notes:string;conclusion:string;recommendations:string;}
 export interface Notice {id:string;userId:string;message:string;date:string;read:boolean;}
 export interface Distribution {type:string;labels:string[];values:number[];}
 export interface DatasetField {name:string;type:string;role:string;missing:number;unique:number;min:string|number|null;max:string|number|null;median:string|number|null;mean:string|number|null;q1:string|number|null;q3:string|number|null;distribution:Distribution;}

@@ -56,7 +56,7 @@ class PatientInput(BaseModel):
 class PredictInput(BaseModel):
     model_config=ConfigDict(extra="forbid")
     patientId:str=Field(min_length=1,max_length=48)
-    dataset:Literal["D1","D2","D3","D4"]
+    dataset:Literal["D1","D2","D3","D4","D6","D9","D12","D14"]
     values:dict[str,Any]
 class ReviewInput(BaseModel):
     notes:str=Field(default="",max_length=10000)

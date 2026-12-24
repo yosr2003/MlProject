@@ -1,0 +1,598 @@
+{
+ "D6": {
+  "id": "liver",
+  "dataset": "D6",
+  "name": "Liver disease assessment",
+  "category": "liver",
+  "datasets": [
+   "D6"
+  ],
+  "representative": "D6",
+  "description": "Patient profile and liver laboratory measurements (ILPD).",
+  "availability": "Notebook model",
+  "task": "binary",
+  "fields": [
+   {
+    "key": "Age",
+    "label": "Age",
+    "kind": "number",
+    "sample": 45,
+    "unit": "years",
+    "group": "Patient information",
+    "min": 1,
+    "max": 120
+   },
+   {
+    "key": "Gender",
+    "label": "Sex (0 = female, 1 = male)",
+    "kind": "select",
+    "options": [
+     "0",
+     "1"
+    ],
+    "sample": "1",
+    "group": "Patient information"
+   },
+   {
+    "key": "TB",
+    "label": "Total bilirubin",
+    "kind": "number",
+    "sample": 1.6,
+    "unit": "mg/dL",
+    "group": "Laboratory tests",
+    "min": 0.1,
+    "max": 80
+   },
+   {
+    "key": "DB",
+    "label": "Direct bilirubin",
+    "kind": "number",
+    "sample": 0.5,
+    "unit": "mg/dL",
+    "group": "Laboratory tests",
+    "min": 0.05,
+    "max": 40
+   },
+   {
+    "key": "Alkphos",
+    "label": "Alkaline phosphatase",
+    "kind": "number",
+    "sample": 210,
+    "unit": "IU/L",
+    "group": "Laboratory tests",
+    "min": 10,
+    "max": 3000
+   },
+   {
+    "key": "Sgpt",
+    "label": "ALT (SGPT)",
+    "kind": "number",
+    "sample": 53,
+    "unit": "IU/L",
+    "group": "Laboratory tests",
+    "min": 1,
+    "max": 3000
+   },
+   {
+    "key": "Sgot",
+    "label": "AST (SGOT)",
+    "kind": "number",
+    "sample": 61,
+    "unit": "IU/L",
+    "group": "Laboratory tests",
+    "min": 1,
+    "max": 6000
+   },
+   {
+    "key": "TP",
+    "label": "Total proteins",
+    "kind": "number",
+    "sample": 6.5,
+    "unit": "g/dL",
+    "group": "Laboratory tests",
+    "min": 1,
+    "max": 12
+   },
+   {
+    "key": "ALB",
+    "label": "Albumin",
+    "kind": "number",
+    "sample": 3.6,
+    "unit": "g/dL",
+    "group": "Laboratory tests",
+    "min": 0.5,
+    "max": 7
+   },
+   {
+    "key": "AG_ratio",
+    "label": "Albumin / globulin ratio (optional)",
+    "kind": "number",
+    "sample": 1.1,
+    "unit": "ratio",
+    "group": "Laboratory tests",
+    "min": 0.1,
+    "max": 3,
+    "optional": true
+   }
+  ],
+  "classes": [
+   "Negative",
+   "Positive"
+  ],
+  "model": "Guarded Extra Trees–ANN · NB10",
+  "note": "If the A/G ratio is left empty, it is computed from total proteins and albumin. Actual NB10 inference: Extra Trees selected in NB09, combined with a 5-seed ANN using the guarded weight saved by the notebook. Academic demonstration, not a diagnosis."
+ },
+ "D9": {
+  "id": "diabetes-lab",
+  "dataset": "D9",
+  "name": "Laboratory diabetes assessment",
+  "category": "diabetes",
+  "datasets": [
+   "D9"
+  ],
+  "representative": "D9",
+  "description": "Metabolic measurements from the adult female Pima cohort.",
+  "availability": "Notebook model",
+  "task": "binary",
+  "fields": [
+   {
+    "key": "Age",
+    "label": "Age",
+    "kind": "number",
+    "sample": 33,
+    "unit": "years",
+    "group": "Patient information",
+    "min": 18,
+    "max": 120
+   },
+   {
+    "key": "Pregnancies",
+    "label": "Number of pregnancies",
+    "kind": "number",
+    "sample": 2,
+    "unit": "count",
+    "group": "Patient information",
+    "min": 0,
+    "max": 20
+   },
+   {
+    "key": "Glucose",
+    "label": "Plasma glucose (2 h OGTT)",
+    "kind": "number",
+    "sample": 148,
+    "unit": "mg/dL",
+    "group": "Laboratory tests",
+    "min": 1,
+    "max": 300
+   },
+   {
+    "key": "BloodPressure",
+    "label": "Diastolic blood pressure",
+    "kind": "number",
+    "sample": 72,
+    "unit": "mmHg",
+    "group": "Laboratory tests",
+    "min": 1,
+    "max": 150
+   },
+   {
+    "key": "SkinThickness",
+    "label": "Triceps skin fold thickness (optional)",
+    "kind": "number",
+    "sample": 35,
+    "unit": "mm",
+    "group": "Laboratory tests",
+    "min": 1,
+    "max": 100,
+    "optional": true
+   },
+   {
+    "key": "Insulin",
+    "label": "2-hour serum insulin (optional)",
+    "kind": "number",
+    "sample": 120,
+    "unit": "µU/mL",
+    "group": "Laboratory tests",
+    "min": 1,
+    "max": 900,
+    "optional": true
+   },
+   {
+    "key": "BMI",
+    "label": "Body mass index",
+    "kind": "number",
+    "sample": 33.6,
+    "unit": "kg/m²",
+    "group": "Laboratory tests",
+    "min": 10,
+    "max": 70
+   },
+   {
+    "key": "Pedigree",
+    "label": "Diabetes pedigree function",
+    "kind": "number",
+    "sample": 0.63,
+    "unit": "score",
+    "group": "Laboratory tests",
+    "min": 0.05,
+    "max": 3
+   }
+  ],
+  "classes": [
+   "Negative",
+   "Positive"
+  ],
+  "model": "Guarded LogitBoost–ANN · NB10",
+  "note": "Restricted to the original population (adult women). Leave insulin / skin thickness empty if not measured. Actual NB10 inference: LogitBoost selected in NB09, combined with a 5-seed ANN using the guarded weight saved by the notebook. Academic demonstration, not a diagnosis."
+ },
+ "D12": {
+  "id": "ckd",
+  "dataset": "D12",
+  "name": "Chronic kidney disease assessment",
+  "category": "kidney",
+  "datasets": [
+   "D12"
+  ],
+  "representative": "D12",
+  "description": "Full chronic kidney assessment with blood and urine measurements.",
+  "availability": "Notebook model",
+  "task": "binary",
+  "fields": [
+   {
+    "key": "age",
+    "label": "Age",
+    "kind": "number",
+    "sample": 48,
+    "unit": "years",
+    "group": "Patient information",
+    "min": 1,
+    "max": 120
+   },
+   {
+    "key": "bp",
+    "label": "Blood pressure",
+    "kind": "number",
+    "sample": 80,
+    "unit": "mmHg",
+    "group": "Patient information",
+    "min": 30,
+    "max": 200
+   },
+   {
+    "key": "htn",
+    "label": "Hypertension (0 = no, 1 = yes) (optional)",
+    "kind": "select",
+    "options": [
+     "0",
+     "1"
+    ],
+    "sample": "1",
+    "group": "Medical history",
+    "optional": true
+   },
+   {
+    "key": "dm",
+    "label": "Diabetes mellitus (0 = no, 1 = yes) (optional)",
+    "kind": "select",
+    "options": [
+     "0",
+     "1"
+    ],
+    "sample": "0",
+    "group": "Medical history",
+    "optional": true
+   },
+   {
+    "key": "cad",
+    "label": "Coronary artery disease (0 = no, 1 = yes) (optional)",
+    "kind": "select",
+    "options": [
+     "0",
+     "1"
+    ],
+    "sample": "0",
+    "group": "Medical history",
+    "optional": true
+   },
+   {
+    "key": "appet",
+    "label": "Appetite (0 = good, 1 = poor) (optional)",
+    "kind": "select",
+    "options": [
+     "0",
+     "1"
+    ],
+    "sample": "0",
+    "group": "Medical history",
+    "optional": true
+   },
+   {
+    "key": "pe",
+    "label": "Pedal edema (0 = no, 1 = yes) (optional)",
+    "kind": "select",
+    "options": [
+     "0",
+     "1"
+    ],
+    "sample": "0",
+    "group": "Medical history",
+    "optional": true
+   },
+   {
+    "key": "ane",
+    "label": "Anaemia (0 = no, 1 = yes) (optional)",
+    "kind": "select",
+    "options": [
+     "0",
+     "1"
+    ],
+    "sample": "0",
+    "group": "Medical history",
+    "optional": true
+   },
+   {
+    "key": "sg",
+    "label": "Urine specific gravity",
+    "kind": "number",
+    "sample": 1.02,
+    "unit": "",
+    "group": "Urine examination",
+    "min": 1.0,
+    "max": 1.04
+   },
+   {
+    "key": "al",
+    "label": "Albumin (urine, 0–5 scale)",
+    "kind": "number",
+    "sample": 1,
+    "unit": "grade",
+    "group": "Urine examination",
+    "min": 0,
+    "max": 5
+   },
+   {
+    "key": "su",
+    "label": "Sugar (urine, 0–5 scale) (optional)",
+    "kind": "number",
+    "sample": 0,
+    "unit": "grade",
+    "group": "Urine examination",
+    "min": 0,
+    "max": 5,
+    "optional": true
+   },
+   {
+    "key": "rbc",
+    "label": "Red blood cells (0 = normal, 1 = abnormal) (optional)",
+    "kind": "select",
+    "options": [
+     "0",
+     "1"
+    ],
+    "sample": "0",
+    "group": "Urine examination",
+    "optional": true
+   },
+   {
+    "key": "pc",
+    "label": "Pus cells (0 = normal, 1 = abnormal) (optional)",
+    "kind": "select",
+    "options": [
+     "0",
+     "1"
+    ],
+    "sample": "0",
+    "group": "Urine examination",
+    "optional": true
+   },
+   {
+    "key": "pcc",
+    "label": "Pus cell clumps (0 = not present, 1 = present) (optional)",
+    "kind": "select",
+    "options": [
+     "0",
+     "1"
+    ],
+    "sample": "0",
+    "group": "Urine examination",
+    "optional": true
+   },
+   {
+    "key": "ba",
+    "label": "Bacteria (0 = not present, 1 = present) (optional)",
+    "kind": "select",
+    "options": [
+     "0",
+     "1"
+    ],
+    "sample": "0",
+    "group": "Urine examination",
+    "optional": true
+   },
+   {
+    "key": "bgr",
+    "label": "Random blood glucose (optional)",
+    "kind": "number",
+    "sample": 121,
+    "unit": "mg/dL",
+    "group": "Blood examination",
+    "min": 20,
+    "max": 600,
+    "optional": true
+   },
+   {
+    "key": "bu",
+    "label": "Blood urea (optional)",
+    "kind": "number",
+    "sample": 36,
+    "unit": "mg/dL",
+    "group": "Blood examination",
+    "min": 1,
+    "max": 400,
+    "optional": true
+   },
+   {
+    "key": "sc",
+    "label": "Serum creatinine",
+    "kind": "number",
+    "sample": 1.2,
+    "unit": "mg/dL",
+    "group": "Blood examination",
+    "min": 0.1,
+    "max": 80
+   },
+   {
+    "key": "sod",
+    "label": "Sodium (optional)",
+    "kind": "number",
+    "sample": 137,
+    "unit": "mEq/L",
+    "group": "Blood examination",
+    "min": 100,
+    "max": 170,
+    "optional": true
+   },
+   {
+    "key": "pot",
+    "label": "Potassium (optional)",
+    "kind": "number",
+    "sample": 4.5,
+    "unit": "mEq/L",
+    "group": "Blood examination",
+    "min": 2,
+    "max": 10,
+    "optional": true
+   },
+   {
+    "key": "hemo",
+    "label": "Hemoglobin",
+    "kind": "number",
+    "sample": 15.4,
+    "unit": "g/dL",
+    "group": "Blood examination",
+    "min": 2,
+    "max": 20
+   },
+   {
+    "key": "pcv",
+    "label": "Packed cell volume (optional)",
+    "kind": "number",
+    "sample": 44,
+    "unit": "%",
+    "group": "Blood examination",
+    "min": 5,
+    "max": 60,
+    "optional": true
+   },
+   {
+    "key": "wc",
+    "label": "White blood cell count (optional)",
+    "kind": "number",
+    "sample": 7800,
+    "unit": "cells/µL",
+    "group": "Blood examination",
+    "min": 1000,
+    "max": 30000,
+    "optional": true
+   },
+   {
+    "key": "rc",
+    "label": "Red blood cell count (optional)",
+    "kind": "number",
+    "sample": 5.2,
+    "unit": "millions/µL",
+    "group": "Blood examination",
+    "min": 1,
+    "max": 9,
+    "optional": true
+   }
+  ],
+  "classes": [
+   "Negative",
+   "Positive"
+  ],
+  "model": "Guarded Extra Trees–ANN · NB10",
+  "note": "Optional tests may be left empty: they are imputed with the training median. D13 (reduced file) is not connected because of hidden leakage. Actual NB10 inference: Extra Trees selected in NB09, combined with a 5-seed ANN using the guarded weight saved by the notebook. Academic demonstration, not a diagnosis."
+ },
+ "D14": {
+  "id": "stone",
+  "dataset": "D14",
+  "name": "Kidney stone assessment",
+  "category": "kidney",
+  "datasets": [
+   "D14"
+  ],
+  "representative": "D14",
+  "description": "Urine laboratory measurements (calcium oxalate crystals).",
+  "availability": "Notebook model",
+  "task": "binary",
+  "fields": [
+   {
+    "key": "gravity",
+    "label": "Urine specific gravity",
+    "kind": "number",
+    "sample": 1.021,
+    "unit": "",
+    "group": "Urine examination",
+    "min": 1.0,
+    "max": 1.05
+   },
+   {
+    "key": "ph",
+    "label": "Urine pH",
+    "kind": "number",
+    "sample": 5.5,
+    "unit": "pH",
+    "group": "Urine examination",
+    "min": 4,
+    "max": 9
+   },
+   {
+    "key": "osmo",
+    "label": "Osmolarity",
+    "kind": "number",
+    "sample": 725,
+    "unit": "mOsm",
+    "group": "Urine examination",
+    "min": 100,
+    "max": 1500
+   },
+   {
+    "key": "cond",
+    "label": "Conductivity",
+    "kind": "number",
+    "sample": 21.4,
+    "unit": "mMho",
+    "group": "Urine examination",
+    "min": 1,
+    "max": 50
+   },
+   {
+    "key": "urea",
+    "label": "Urea concentration",
+    "kind": "number",
+    "sample": 398,
+    "unit": "mmol/L",
+    "group": "Urine examination",
+    "min": 10,
+    "max": 700
+   },
+   {
+    "key": "calc",
+    "label": "Calcium concentration",
+    "kind": "number",
+    "sample": 6.2,
+    "unit": "mmol/L",
+    "group": "Urine examination",
+    "min": 0.1,
+    "max": 20
+   }
+  ],
+  "classes": [
+   "Negative",
+   "Positive"
+  ],
+  "model": "Guarded Extra Trees–ANN · NB10",
+  "note": "Very small source cohort (77 patients): demonstration only. Actual NB10 inference: Extra Trees selected in NB09, combined with a 5-seed ANN using the guarded weight saved by the notebook. Academic demonstration, not a diagnosis."
+ }
+}

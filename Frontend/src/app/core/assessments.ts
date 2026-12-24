@@ -1,5 +1,6 @@
 import heartRaw from './heart-schemas.json';
 import {AssessmentField,AssessmentSchema} from './models';
+import nb02Raw from './nb02-schemas.json';
 const n=(key:string,label:string,sample:number,group='Clinical measurements',unit?:string,min?:number,max?:number):AssessmentField=>({key,label,kind:'number',group,unit,sample,min,max});
 const s=(key:string,label:string,options:string[],sample:string,group='Patient information'):AssessmentField=>({key,label,kind:'select',group,options,sample});
 const b=(key:string,label:string,sample='No',group='Medical history'):AssessmentField=>({key,label,kind:'boolean',options:['No','Yes'],sample,group});
@@ -35,8 +36,11 @@ const ORIGINAL_ASSESSMENTS:AssessmentSchema[]=[
  {id:'derm',name:'Dermatological disease classification',category:'skin',datasets:['D16'],representative:'D16',description:'Clinical and histopathological severity measurements.',availability:'Simulated assessment',task:'multiclass',classes:['Psoriasis','Seborrheic dermatitis','Lichen planus','Pityriasis rosea','Chronic dermatitis','Pityriasis rubra pilaris'],model:'Simulated multiclass ensemble · demo',note:'Six erythemato-squamous conditions; this is not a skin cancer classifier.',fields:[age(),...clinique.map((label,i)=>sev('clinical_'+i,label,'Clinical examination',i)),b('family_history','Family history','No','Clinical examination'),...histo.map((label,i)=>sev('histology_'+i,label,'Histopathological examination',i))]}
 ];
 export const HEART_SCHEMAS=heartRaw as Record<string,AssessmentSchema>;
-export const ASSESSMENTS=ORIGINAL_ASSESSMENTS.map(s=>s.id==='heart'?{...HEART_SCHEMAS['D3'],datasets:['D1','D2','D3']}:s.id==='failure'?HEART_SCHEMAS['D4']:{...s,note:s.note+' Static preview — no model connected.',availability:s.task==='descriptive'?'Descriptive only' as const:'Research only' as const});
-export const assessmentById=(id:string)=>Object.values(HEART_SCHEMAS).find(s=>s.id===id)||ASSESSMENTS.find(s=>s.id===id);
+// NB02 datasets (D6, D9, D12, D14) are connected to the NB10 models; D13 stays research only.
+export const NB02_SCHEMAS=nb02Raw as unknown as Record<string,AssessmentSchema>;
+const nb02ById=(id:string)=>Object.values(NB02_SCHEMAS).find(s=>s.id===id);
+export const ASSESSMENTS=ORIGINAL_ASSESSMENTS.map(s=>s.id==='heart'?{...HEART_SCHEMAS['D3'],datasets:['D1','D2','D3']}:s.id==='failure'?HEART_SCHEMAS['D4']:nb02ById(s.id)?nb02ById(s.id)!:{...s,note:s.note+' Static preview — no model connected.',availability:s.task==='descriptive'?'Descriptive only' as const:'Research only' as const});
+export const assessmentById=(id:string)=>Object.values(HEART_SCHEMAS).find(s=>s.id===id)|| nb02ById(id)||ASSESSMENTS.find(s=>s.id===id);
 
 export const categoryFor=(id:string)=>CATEGORIES.find(c=>c.id===id);
 export function patientSample(schema:AssessmentSchema, ageValue?:number, sexValue?:string):Record<string,string|number>{

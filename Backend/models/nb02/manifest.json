@@ -1,0 +1,29 @@
+{
+  "version": "NB10-NB02-20261224-144853",
+  "models": {
+    "D6": {
+      "file": "D6_hybrid_bundle.joblib",
+      "sha256": "0cb799f8905ebfccfe96e8a74b3f2cf98b832826489580fad5ca0caf731d8b2d",
+      "base_model": "Extra Trees",
+      "ann_weight": 0.4
+    },
+    "D9": {
+      "file": "D9_hybrid_bundle.joblib",
+      "sha256": "462f6c6fcc75d58177bcfbe5cc26b76fff007804eba7f09a785904de5a832207",
+      "base_model": "LogitBoost",
+      "ann_weight": 0.5
+    },
+    "D12": {
+      "file": "D12_hybrid_bundle.joblib",
+      "sha256": "67786175b88ccbf4a664289c5a474d117de5375523f44f084151afd65d3ab795",
+      "base_model": "Extra Trees",
+      "ann_weight": 0.0
+    },
+    "D14": {
+      "file": "D14_hybrid_bundle.joblib",
+      "sha256": "f8d476980bef0e55553bd631a42d4246d8302f472d3edbb79e4ce24c9b7eb50c",
+      "base_model": "Extra Trees",
+      "ann_weight": 0.3
+    }
+  }
+}
